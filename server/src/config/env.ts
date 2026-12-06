@@ -38,7 +38,7 @@ export function loadConfig(): ServerConfig {
     nodeEnv,
     isProduction: nodeEnv === 'production',
     geminiApiKey: process.env.GEMINI_API_KEY?.trim() || '',
-    geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
+    geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
     allowedOrigins: allowedOriginsRaw
       .split(',')
       .map((origin) => origin.trim())

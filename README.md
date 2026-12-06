@@ -41,7 +41,7 @@ ACTIONABLE OUTPUT (Safe steps, helplines, human edits, Markdown/JSON reports)
 ## 5. Architecture & Gemini Integration
 
 - **Technology Stack:** TypeScript, Node.js, Express 4, `@google/genai` (`^3.7.0`), Zod (`^4.6.7`), Multer 2.x, Helmet, `express-rate-limit`, React 19, Vite 7, Tailwind CSS 4, Lucide Icons, Vitest + Supertest.
-- **Gemini Model & SDK:** Uses the official `@google/genai` SDK exclusively on the backend (`server/src/services/geminiService.ts`) with `responseMimeType: "application/json"` and `responseSchema` (`Type.OBJECT`). Defaults to `gemini-3.8-flash` (configurable via `GEMINI_MODEL`).
+- **Gemini Model & SDK:** Uses the official `@google/genai` SDK exclusively on the backend (`server/src/services/geminiService.ts`) with `responseMimeType: "application/json"` and `responseSchema` (`Type.OBJECT`). Defaults to `gemini-3.5-flash-lite` (configurable via `GEMINI_MODEL`).
 - **No Fake Production AI:** If `GEMINI_API_KEY` is missing or invalid, the backend explicitly returns HTTP `503` (`GEMINI_NOT_CONFIGURED` / `GEMINI_AUTH_ERROR`) instead of returning mock AI responses.
 - See [ARCHITECTURE.md](ARCHITECTURE.md) and [EVALUATION_MAP.md](EVALUATION_MAP.md) for detailed module mapping.
 
@@ -100,7 +100,7 @@ SANKET AI builds into a single unified Node/Express service serving both `/api/*
 | :--- | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | **Yes** | *(Enter securely in Render Dashboard)* | Enables live `@google/genai` multimodal analysis |
 | `NODE_ENV` | Recommended | `production` | Enables production Express behavior |
-| `GEMINI_MODEL` | Optional | `gemini-3.8-flash` | Official Gemini model ID |
+| `GEMINI_MODEL` | Optional | `gemini-3.5-flash-lite` | Official Gemini model ID |
 | `ENABLE_EXTERNAL_VERIFICATION` | Optional | `true` | Enables OpenStreetMap Nominatim & Open-Meteo checks |
 | `RATE_LIMIT_WINDOW_MS` | Optional | `900000` | Rate limit window in ms |
 | `RATE_LIMIT_MAX_REQUESTS` | Optional | `60` | Max general API requests per IP per window |
