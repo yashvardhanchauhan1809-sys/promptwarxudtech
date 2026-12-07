@@ -76,8 +76,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
     });
   }
 
-  app.use('/api', generalApiLimiter);
   app.use('/api', createHealthRouter());
+  app.use('/api', generalApiLimiter);
   app.use('/api/incidents', createIncidentsRouter(options));
 
   // Explicit 404 JSON for unknown API routes before SPA fallback
